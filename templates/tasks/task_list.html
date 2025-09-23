@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Список задач</h2>
+
+<form method="get">
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <select name="category" class="form-select">
+                <option value="">Все категории</option>
+                {% for cat in categories %}
+                <option value="{{ cat.id }}" {% if request.GET.category == cat.id|stringformat:"s" %}selected{% endif %}>
+                    {{ cat.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <input type="text" name="search" placeholder="Поиск по названию" class="form-control"
+                   value="{{ request.GET.search }}">
+        </div>
+        <div class="col-md-4">
+            <button class="btn btn-primary" type="submit">Фильтровать</button>
+        </div>
+    </div>
+</form>
+
+<ul class="list-group">
+    {% for task in tasks %}
+    <li class="list-group-item">
+        <a href="{% url 'task_detail' task.pk %}">{{ task.title }}</a> ({{ task.category.name }})
+    </li>
+    {% empty %}
+    <li class="list-group-item">Нет задач</li>
+    {% endfor %}
+</ul>
+{% endblock %}
